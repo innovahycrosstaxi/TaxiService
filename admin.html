@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – InnovaHycrossTaxi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1524;--bg:#F2F5FA;--card:#fff;--line:#DDE3EE;--muted:#5B6478;--blue:#3B7BE0;--flake:#6AA6FF;--dark:#070B14;--ok:#13804B;--bad:#C0392B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+.top{background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(141,187,255,.15)}
+.brand{font-family:"Bebas Neue",sans-serif;font-size:1.6rem;letter-spacing:1.5px}.brand b{font-weight:400;color:var(--flake)}
+.brand small{font-family:"DM Sans";font-size:.7rem;letter-spacing:2px;color:#C9D4E5;margin-left:10px;text-transform:uppercase}
+.top a,.top button{color:#C9D4E5;background:none;border:1px solid rgba(201,212,229,.3);border-radius:8px;padding:7px 13px;cursor:pointer;text-decoration:none;font-size:.85rem}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 120px}
+h1{font-family:"Bebas Neue",sans-serif;font-size:2.2rem;letter-spacing:1px;margin:6px 0 4px;font-weight:400}
+.sub{color:var(--muted);margin:0 0 18px}
+.note{background:#FFF7E0;border:1px solid #F0D58A;color:#6B4E00;border-radius:10px;padding:11px 15px;margin-bottom:16px;font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:9px 16px;cursor:pointer;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.05rem;margin:0 0 4px}.card p.h{color:var(--muted);font-size:.86rem;margin:0 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+td.name{font-weight:700;white-space:nowrap}
+.num{width:88px;padding:8px 9px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:16px}
+.num:focus,.f input:focus,.f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,123,224,.15)}
+.num.changed{border-color:var(--flake);background:#EEF4FF}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.f label{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px}
+.f input,.f textarea,.f select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:16px}
+.f textarea{min-height:80px;resize:vertical}
+.rv{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#FAFBFD}
+.rv .f.full{grid-column:1/-1}
+.rv .del{justify-self:start;background:none;border:1px solid #F1C4BE;color:var(--bad);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn{background:linear-gradient(135deg,#8DBBFF,#6AA6FF 45%,#3B7BE0);color:var(--dark);border:0;border-radius:30px;padding:12px 26px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn2{background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:10px 18px;font-weight:700;cursor:pointer;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px;display:flex;justify-content:center;gap:12px;align-items:center;z-index:30}
+.bar .msg{font-size:.88rem;color:var(--muted)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600}
+.toggle input{width:20px;height:20px}
+.preview{margin-top:12px;background:linear-gradient(120deg,#3B7BE0,#8DBBFF 50%,#3B7BE0);color:var(--dark);font-weight:700;text-align:center;padding:9px;border-radius:8px}
+.login{max-width:400px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}
+.login h1{margin-top:0}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;background:#EEF4FF;color:#1E4FA8;white-space:nowrap}
+.pill.paid{background:#E5F6EC;color:var(--ok)}
+.bk td{font-size:.85rem;vertical-align:top}
+.empty{color:var(--muted);padding:18px;text-align:center}
+@media(max-width:640px){.rv{grid-template-columns:1fr}.brand small{display:none}.wrap{padding:16px 12px 120px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">INNOVA<b>HYCROSS</b>TAXI<small>Admin</small></div><div style="display:flex;gap:8px"><a href="index.html" target="_blank" rel="noopener">View site ↗</a><button id="logout" hidden>Log out</button></div></div>
+
+<div class="login" id="loginBox">
+  <h1>Admin login</h1>
+  <p class="sub">Edit rates, contact details, the offer banner and reviews. See recent bookings.</p>
+  <div id="notLive" class="note" hidden>The worker isn't connected yet — set <b>IHT_WORKER_URL</b> in <code>site-config.js</code> and the <b>ADMIN_PASSWORD</b> secret on Cloudflare. Until then you can open the panel in preview mode, but changes can't be saved.</div>
+  <form id="loginForm">
+    <div class="f"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+    <p class="msg bad" id="loginMsg" style="min-height:1.2em;margin:10px 0"></p>
+    <button class="btn" type="submit" style="width:100%">Log in</button>
+  </form>
+  <button class="btn2" id="previewBtn" type="button" style="width:100%;margin-top:10px" hidden>Open in preview mode</button>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <h1>Website settings</h1>
+  <p class="sub" id="updated">Changes appear on every page within about a minute of saving.</p>
+  <div class="note" id="previewNote" hidden>Preview mode — the worker isn't connected, so <b>Save</b> is disabled and bookings can't be loaded.</div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="rates">Rates</button>
+    <button data-tab="routes">Route fares</button>
+    <button data-tab="contact">Contact</button>
+    <button data-tab="banner">Offer banner</button>
+    <button data-tab="reviews">Reviews</button>
+    <button data-tab="bookings">Bookings</button>
+  </div>
+
+  <section class="panel on" id="p-rates">
+    <div class="card"><h2>Outstation &amp; airport</h2><p class="h">₹ per km for one-way and round trips, the minimum one-way fare, and the starting airport fare.</p>
+      <div class="scroll"><table><thead><tr><th>Car</th><th>One-way ₹/km</th><th>Round-trip ₹/km</th><th>Min one-way ₹</th><th>Airport from ₹</th></tr></thead><tbody id="tOut"></tbody></table></div></div>
+    <div class="card"><h2>Local rental packages</h2><p class="h">Package prices (each hour includes 10 km) and extra charges. Tempo Traveller isn't offered for local rental.</p>
+      <div class="scroll"><table><thead><tr><th>Car</th><th>2 hr ₹</th><th>4 hr ₹</th><th>6 hr ₹</th><th>8 hr ₹</th><th>10 hr ₹</th><th>12 hr ₹</th><th>Extra km ₹</th><th>Extra hour ₹</th></tr></thead><tbody id="tRent"></tbody></table></div></div>
+    <div class="card"><h2>Trip rules</h2><p class="h">Round trips are billed on at least this many km per day, plus the driver allowance per day. One-way trips with stops add this % to the fare for each stop (the extra km for the detour are already counted).</p>
+      <div class="grid"><div class="f"><label for="minKmDay">Minimum km per day</label><input class="num" id="minKmDay" type="number" min="1" step="1"></div>
+      <div class="f"><label for="allowance">Driver allowance ₹ / day</label><input class="num" id="allowance" type="number" min="0" step="1"></div>
+      <div class="f"><label for="stopPct">One-way stop charge % per stop</label><input class="num" id="stopPct" type="number" min="0" max="100" step="1"></div></div></div>
+  </section>
+
+  <section class="panel" id="p-routes">
+    <div class="card"><h2>Route page fares</h2><p class="h">Starting one-way fares shown on each Delhi → city page and on the Routes page.</p>
+      <div class="scroll"><table><thead><tr><th>Route</th><th>Sedan</th><th>SUV</th><th>Crysta</th><th>Hycross</th><th>Tempo</th></tr></thead><tbody id="tRoutes"></tbody></table></div></div>
+  </section>
+
+  <section class="panel" id="p-contact">
+    <div class="card"><h2>Contact details</h2><p class="h">Shown in the header, footer, contact page and call/WhatsApp buttons on every page.</p>
+      <div class="grid">
+        <div class="f"><label for="c-phone">Main phone</label><input id="c-phone" maxlength="20"></div>
+        <div class="f"><label for="c-wa">WhatsApp number (with 91)</label><input id="c-wa" maxlength="15" inputmode="numeric"></div>
+        <div class="f"><label for="c-phone2">Second phone</label><input id="c-phone2" maxlength="20"></div>
+        <div class="f"><label for="c-landline">Landline</label><input id="c-landline" maxlength="20"></div>
+        <div class="f"><label for="c-email">Email</label><input id="c-email" type="email" maxlength="80"></div>
+        <div class="f" style="grid-column:1/-1"><label for="c-address">Office address</label><input id="c-address" maxlength="200"></div>
+      </div></div>
+  </section>
+
+  <section class="panel" id="p-banner">
+    <div class="card"><h2>Offer banner</h2><p class="h">A strip at the very top of every page — for festival offers, price changes or holiday notices.</p>
+      <label class="toggle"><input type="checkbox" id="b-on"> Show the banner</label>
+      <div class="f" style="margin-top:12px"><label for="b-text">Banner text</label><input id="b-text" maxlength="200" placeholder="e.g. Diwali offer: 10% off Innova Hycross round trips — call +91 96506 94549"></div>
+      <div class="preview" id="b-prev" hidden></div></div>
+  </section>
+
+  <section class="panel" id="p-reviews">
+    <div class="card"><h2>Customer reviews</h2><p class="h">Shown in the reviews slider on the homepage. Use real customer reviews only.</p>
+      <div id="rvList"></div>
+      <button class="btn2" id="addRv" type="button">+ Add review</button></div>
+  </section>
+
+  <section class="panel" id="p-bookings">
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2>Recent bookings</h2><p class="h" style="margin:0">Latest 100 bookings made through the website (OTP-verified).</p></div><button class="btn2" id="loadBk" type="button">Refresh</button></div>
+      <div class="scroll" style="margin-top:12px"><table class="bk"><thead><tr><th>When</th><th>Booking</th><th>Customer</th><th>Trip</th><th>Car</th><th>Fare</th><th>Payment</th></tr></thead><tbody id="tBk"><tr><td colspan="7" class="empty">Open this tab to load bookings.</td></tr></tbody></table></div></div>
+  </section>
+</div>
+
+<div class="bar" id="bar" hidden><span class="msg" id="saveMsg">No unsaved changes</span><button class="btn2" id="resetBtn" type="button">Undo changes</button><button class="btn" id="saveBtn" type="button">Save changes</button></div>
+
+<script src="site-config.js"></script>
+<script>
+{
+  const D = window.IHT_DEFAULTS;
+  const API = window.IHT_WORKER_URL;
+  const LIVE = !!(API && API.indexOf('YOUR-SUBDOMAIN') === -1);
+  const $ = id => document.getElementById(id);
+  const CARS = [['sedan','Sedan'],['ertiga','SUV (Ertiga)'],['crysta','Innova Crysta'],['hycross','Innova Hycross'],['tempo','Tempo Traveller']];
+  const RENT_CARS = CARS.filter(c => c[0] !== 'tempo');
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let token = null, cfg = null, saved = null;
+  try { token = sessionStorage.getItem('iht_admin'); } catch (e) {}
+
+  function deepMerge(a, b) {
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return b === undefined ? a : b;
+    const o = Array.isArray(a) ? a.slice() : Object.assign({}, a);
+    Object.keys(b).forEach(k => { o[k] = (a && typeof a[k] === 'object' && !Array.isArray(a[k]) && b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) ? deepMerge(a[k], b[k]) : b[k]; });
+    return o;
+  }
+  const clone = x => JSON.parse(JSON.stringify(x));
+
+  async function api(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {});
+    const r = await fetch(API + path, Object.assign({}, opts, { headers, cache: 'no-store' }));
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== '/api/admin/login') { logout(true); throw new Error('Session expired — please log in again.'); }
+    if (!r.ok || d.success === false) throw new Error(d.message || ('Error ' + r.status));
+    return d;
+  }
+
+  // ── Login ──
+  if (!LIVE) { $('notLive').hidden = false; $('previewBtn').hidden = false; }
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!LIVE) { $('loginMsg').textContent = 'Worker not connected yet — use preview mode.'; return; }
+    $('loginMsg').textContent = '';
+    try {
+      const d = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('pw').value }) });
+      token = d.token; try { sessionStorage.setItem('iht_admin', token); } catch (er) {}
+      $('pw').value = '';
+      openApp();
+    } catch (er) { $('loginMsg').textContent = er.message; }
+  });
+  $('previewBtn').addEventListener('click', () => openApp(true));
+  $('logout').addEventListener('click', () => logout());
+  function logout(expired) {
+    if (token && LIVE && !expired) api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+    token = null; try { sessionStorage.removeItem('iht_admin'); } catch (e) {}
+    $('app').hidden = true; $('bar').hidden = true; $('logout').hidden = true; $('loginBox').hidden = false;
+    if (expired) $('loginMsg').textContent = 'Session expired — please log in again.';
+  }
+
+  async function openApp(preview) {
+    $('loginBox').hidden = true; $('app').hidden = false; $('bar').hidden = false; $('logout').hidden = !!preview;
+    $('previewNote').hidden = !preview; $('saveBtn').disabled = !!preview;
+    let remote = {};
+    if (LIVE && !preview) {
+      try { remote = (await api('/api/config')).config || {}; } catch (e) { setMsg(e.message, 'bad'); }
+      if (remote.updatedAt) $('updated').textContent = 'Last saved ' + new Date(remote.updatedAt).toLocaleString('en-IN') + '. Changes appear on every page within about a minute.';
+    }
+    cfg = deepMerge(clone(D), remote);
+    if (!Array.isArray(remote.reviews) || !remote.reviews.length) cfg.reviews = clone(D.reviews);
+    saved = clone(cfg);
+    render();
+  }
+
+  // ── Render forms ──
+  const numInput = (path, val, step) => `<input class="num" type="number" min="0" step="${step || 1}" data-p="${path}" value="${val == null ? '' : esc(val)}">`;
+  function render() {
+    $('tOut').innerHTML = CARS.map(([k, n]) => `<tr><td class="name">${n}</td><td>${numInput('v.'+k+'.ow', cfg.v[k].ow, 0.5)}</td><td>${numInput('v.'+k+'.rt', cfg.v[k].rt, 0.5)}</td><td>${numInput('v.'+k+'.min', cfg.v[k].min)}</td><td>${numInput('v.'+k+'.air', cfg.v[k].air)}</td></tr>`).join('');
+    $('tRent').innerHTML = RENT_CARS.map(([k, n]) => `<tr><td class="name">${n}</td>${[2,4,6,8,10,12].map(h => `<td>${numInput('v.'+k+'.r'+h, cfg.v[k]['r'+h])}</td>`).join('')}<td>${numInput('v.'+k+'.xkm', cfg.v[k].xkm, 0.5)}</td><td>${numInput('v.'+k+'.xhr', cfg.v[k].xhr)}</td></tr>`).join('');
+    $('minKmDay').dataset.p = 'trip.minKmDay'; $('minKmDay').value = cfg.trip.minKmDay;
+    $('allowance').dataset.p = 'trip.allowance'; $('allowance').value = cfg.trip.allowance;
+    $('stopPct').dataset.p = 'trip.stopPct'; $('stopPct').value = cfg.trip.stopPct;
+    $('tRoutes').innerHTML = Object.keys(cfg.routes).map(pl => `<tr><td class="name">Delhi → ${esc(pl)}</td>${CARS.map(([k]) => `<td>${cfg.routes[pl][k] == null ? '<span style="color:#aab">—</span>' : numInput('routes.'+pl+'.'+k, cfg.routes[pl][k], 100)}</td>`).join('')}</tr>`).join('');
+    ['phone','wa','phone2','landline','email','address'].forEach(f => { $('c-'+f).value = cfg.contact[f] || ''; });
+    $('b-on').checked = !!cfg.banner.on; $('b-text').value = cfg.banner.text || ''; bannerPrev();
+    renderReviews();
+    dirty();
+  }
+  function renderReviews() {
+    $('rvList').innerHTML = cfg.reviews.map((r, i) => `<div class="rv" data-i="${i}">
+      <div class="f"><label>Name</label><input data-rv="n" maxlength="40" value="${esc(r.n)}"></div>
+      <div class="f"><label>Trip / place</label><input data-rv="l" maxlength="50" value="${esc(r.l)}"></div>
+      <div class="f"><label>Stars</label><select data-rv="r">${[5,4,3,2,1].map(s => `<option ${+r.r === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div class="f full"><label>Review</label><textarea data-rv="t" maxlength="400">${esc(r.t)}</textarea></div>
+      <button class="del" type="button" data-del="${i}">Remove</button></div>`).join('') || '<p class="empty">No reviews — the homepage will keep its built-in ones.</p>';
+  }
+  function bannerPrev() { const t = $('b-text').value.trim(); $('b-prev').hidden = !($('b-on').checked && t); $('b-prev').textContent = t; }
+
+  // ── Collect edits ──
+  function setPath(o, path, val) {
+    const ks = path.split('.'); let x = o;
+    // route names may contain spaces but never dots
+    for (let i = 0; i < ks.length - 1; i++) { x[ks[i]] = x[ks[i]] || {}; x = x[ks[i]]; }
+    x[ks[ks.length - 1]] = val;
+  }
+  document.addEventListener('input', e => {
+    const t = e.target; if (!cfg) return;
+    if (t.dataset.p) { const v = t.value === '' ? null : Number(t.value); setPath(cfg, t.dataset.p, v); t.classList.toggle('changed', String(v) !== String(getPath(saved, t.dataset.p))); }
+    else if (t.id && t.id.indexOf('c-') === 0) cfg.contact[t.id.slice(2)] = t.value;
+    else if (t.id === 'b-text' || t.id === 'b-on') { cfg.banner = { on: $('b-on').checked, text: $('b-text').value }; bannerPrev(); }
+    else if (t.dataset.rv) { const i = +t.closest('.rv').dataset.i; cfg.reviews[i][t.dataset.rv] = t.dataset.rv === 'r' ? +t.value : t.value; }
+    dirty();
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'b-on' || e.target.dataset.rv === 'r') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  function getPath(o, p) { return p.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }
+  $('rvList').addEventListener('click', e => { const i = e.target.dataset.del; if (i === undefined) return; cfg.reviews.splice(+i, 1); renderReviews(); dirty(); });
+  $('addRv').addEventListener('click', () => { cfg.reviews.push({ n: '', l: '', r: 5, t: '' }); renderReviews(); dirty(); const all = document.querySelectorAll('.rv'); all[all.length - 1].querySelector('input').focus(); });
+
+  function dirty() {
+    const changed = JSON.stringify(cfg) !== JSON.stringify(saved);
+    setMsg(changed ? 'You have unsaved changes' : 'No unsaved changes', changed ? '' : '');
+    $('resetBtn').disabled = !changed;
+    if (!$('previewNote').hidden) $('saveBtn').disabled = true; else $('saveBtn').disabled = !changed;
+  }
+  function setMsg(t, cls) { $('saveMsg').textContent = t; $('saveMsg').className = 'msg ' + (cls || ''); }
+  $('resetBtn').addEventListener('click', () => { cfg = clone(saved); render(); });
+  window.addEventListener('beforeunload', e => { if (cfg && saved && JSON.stringify(cfg) !== JSON.stringify(saved)) { e.preventDefault(); e.returnValue = ''; } });
+
+  function validate() {
+    for (const [k, n] of CARS) {
+      const v = cfg.v[k];
+      if (!(v.ow > 0) || !(v.rt > 0)) return n + ': per-km rates must be more than 0.';
+      if (v.ow > 500 || v.rt > 500) return n + ': per-km rate looks too high (max 500).';
+    }
+    if (!(cfg.trip.minKmDay > 0)) return 'Minimum km per day must be more than 0.';
+    if (!(cfg.trip.stopPct >= 0 && cfg.trip.stopPct <= 100)) return 'Stop charge must be between 0 and 100%.';
+    const wa = String(cfg.contact.wa || '').replace(/\D/g, '');
+    if (wa.length < 11) return 'WhatsApp number should include the country code, e.g. 919650694549.';
+    if (cfg.banner.on && !String(cfg.banner.text || '').trim()) return 'Add banner text or switch the banner off.';
+    if (cfg.reviews.some(r => !String(r.t || '').trim() || !String(r.n || '').trim())) return 'Every review needs a name and text (or remove the empty one).';
+    return '';
+  }
+  $('saveBtn').addEventListener('click', async () => {
+    const err = validate(); if (err) { setMsg(err, 'bad'); return; }
+    $('saveBtn').disabled = true; setMsg('Saving…');
+    try {
+      const d = await api('/api/admin/config', { method: 'POST', body: JSON.stringify({ config: cfg }) });
+      cfg = deepMerge(clone(D), d.config); if (!d.config.reviews || !d.config.reviews.length) cfg.reviews = clone(D.reviews);
+      saved = clone(cfg); render();
+      $('updated').textContent = 'Last saved ' + new Date(d.config.updatedAt).toLocaleString('en-IN') + '. Changes appear on every page within about a minute.';
+      setMsg('Saved ✓', 'ok');
+    } catch (e) { setMsg(e.message, 'bad'); $('saveBtn').disabled = false; }
+  });
+
+  // ── Tabs ──
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
+    if (b.dataset.tab === 'bookings' && !$('tBk').dataset.loaded) loadBookings();
+  });
+
+  // ── Bookings ──
+  $('loadBk').addEventListener('click', loadBookings);
+  async function loadBookings() {
+    const tb = $('tBk');
+    if (!LIVE || !token) { tb.innerHTML = '<tr><td colspan="7" class="empty">Bookings appear here once the worker is connected and you are logged in.</td></tr>'; return; }
+    tb.innerHTML = '<tr><td colspan="7" class="empty">Loading…</td></tr>';
+    try {
+      const d = await api('/api/admin/bookings');
+      tb.dataset.loaded = '1';
+      tb.innerHTML = d.bookings.length ? d.bookings.map(b => {
+        const when = b.timestamp ? new Date(b.timestamp).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+        const paid = b.payment ? `<span class="pill paid">Paid ₹${esc(Number(b.payment.amount || b.advance || 0).toLocaleString('en-IN'))}</span>` : '<span class="pill">Not paid online</span>';
+        return `<tr><td>${esc(when)}</td><td><b>${esc(b.id)}</b><br><span style="color:#5B6478">${esc(b.date)} ${esc(b.time)}</span></td>
+          <td>${esc(b.name)}<br><a href="tel:+91${esc(String(b.phone || '').replace(/\D/g, '').slice(-10))}">${esc(b.phone)}</a></td>
+          <td>${esc(b.tripLabel || b.tripType)}<br><span style="color:#5B6478">${esc(b.from)} → ${esc(b.to)}</span>${b.flight ? '<br>✈️ ' + esc(b.flight) : ''}</td>
+          <td>${esc(b.vehicle)}</td><td>₹${esc(Number(b.fare || 0).toLocaleString('en-IN'))}</td><td>${paid}</td></tr>`;
+      }).join('') : '<tr><td colspan="7" class="empty">No bookings yet.</td></tr>';
+    } catch (e) { tb.innerHTML = `<tr><td colspan="7" class="empty">${esc(e.message)}</td></tr>`; }
+  }
+
+  if (token && LIVE) openApp();
+}
+</script>
+</body>
+</html>

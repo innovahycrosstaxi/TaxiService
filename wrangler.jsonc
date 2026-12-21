@@ -1,0 +1,33 @@
+{
+  // InnovaHycrossTaxi worker — deploy from this folder with:  npx wrangler deploy
+  "name": "innovahycrosstaxi",
+  "main": "worker.js",
+  "compatibility_date": "2025-05-30",
+
+  // ── Plain (non-secret) settings — fill in the WA_PHONE_NUMBER_ID ──
+  "vars": {
+    "ALLOWED_ORIGIN":         "https://innovahycrosstaxi.com,https://www.innovahycrosstaxi.com",
+    "WA_PHONE_NUMBER_ID":     "PASTE_INNOVA_WHATSAPP_PHONE_NUMBER_ID",
+    "WA_OTP_TEMPLATE_NAME":   "innovahycross_otp",
+    "WA_ALERT_TEMPLATE_NAME": "innovahycross_alert",
+    "WA_TEMPLATE_LANG":       "en",
+    "RAZORPAY_KEY_ID":        "rzp_live_PASTE_INNOVA_KEY_ID"
+  },
+
+  // ── KV store for OTPs, sessions and bookings ──
+  // Create it with:  npx wrangler kv namespace create BOOKINGS   → paste the id below
+  "kv_namespaces": [
+    { "binding": "BOOKINGS", "id": "PASTE_KV_NAMESPACE_ID" }
+  ],
+
+  "observability": { "enabled": true }
+
+  // ── Secrets — NEVER put these in this file. Set each one with:
+  //      npx wrangler secret put NAME
+  //   WA_ACCESS_TOKEN      Meta WhatsApp permanent (system-user) token
+  //   RAZORPAY_KEY_SECRET  Razorpay live key secret
+  //   GOOGLE_MAPS_KEY      Google server key (Distance Matrix + Places API New)
+  //   ADMIN_PHONE          919650694549  (number that receives booking alerts)
+  //   ADMIN_PASSWORD       password for admin.html — at least 10 characters, not used anywhere else
+  //   GOOGLE_SCRIPT_URL    optional — Apps Script URL for Google Sheet logging
+}
