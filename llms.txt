@@ -1,38 +1,52 @@
 # InnovaHycrossTaxi
 
-> Delhi NCR taxi and travel service offering Innova Hycross, Innova Crysta, Sedan, SUV and Tempo Traveller
-> rentals with driver — 24x7 availability, GPS-enabled vehicles, and verified drivers.
+> Delhi NCR taxi service with driver: Innova Hycross, Innova Crysta, Sedan, SUV (Ertiga) and Tempo Traveller.
+> One-way and round-trip outstation cabs, IGI airport transfers, local hourly rental (2–12 hours) and
+> Chardham Yatra packages. Open 24 hours, all 7 days. Background-verified drivers, GPS-tracked cars.
 
-InnovaHycrossTaxi is a Delhi NCR-based cab and travel service. It provides outstation taxi
-booking, airport transfers, local hourly/full-day rentals, Chardham Yatra travel, corporate
-cab accounts, wedding car rental, and Delhi sightseeing tour packages. The core fleet is Sedan,
-SUV, Innova Crysta, Innova Hycross, and Tempo Traveller (12–17 seater), all GPS-enabled and
-driven by background-verified drivers. The business is open 24 hours, every day.
+## Book or ask
+
+- Website booking: https://innovahycrosstaxi.com/ (choose One Way, Round Trip, Local or Airport, pick a car, confirm)
+- Phone: +91 96506 94549 / +91 83687 10399 / 011-4505 4201
+- WhatsApp: https://wa.me/919650694549
+- Email: info@innovahycrosstaxi.com
+- Address: RZA-A-1/108 Vijay Enclave, Near Nav Gyan Deep Public School, New Delhi – 110045, India
+
+## Indicative rates (INR, confirm before quoting)
+
+| Car | One-way ₹/km | Round-trip ₹/km | Airport from | Local 8 hrs / 80 km |
+| --- | --- | --- | --- | --- |
+| Sedan (Dzire / Aura / City) | 18 | 12 | 800 | 2,299 |
+| SUV (Ertiga / XL6) | 22 | 15 | 1,100 | 3,500 |
+| Innova Crysta | 30 | 20 | 1,400 | 4,800 |
+| Innova Hycross | 35 | 25 | 1,700 | 5,800 |
+| Tempo Traveller | 35 | 35 | 2,200 | on request |
+
+- Round trips are billed on at least 250 km per day plus ₹300 driver allowance per day.
+- Toll, state tax and parking are extra at actuals. Night driving (10 PM–6 AM) may carry a surcharge.
+- Local packages: 2, 4, 6, 8, 10 or 12 hours with 10 km per hour included.
+- The live fare is shown in the booking form after pickup and drop are entered.
 
 ## Key pages
 
-- [Home](https://InnovaHycrossTaxi.com/): overview, fleet, popular routes, FAQ, and booking widget
-- [Services](https://InnovaHycrossTaxi.com/services.html): airport taxi, outstation cabs, Chardham Yatra,
-  local rental, corporate cab, Tempo Traveller, Delhi tour packages, wedding car rental — with a fare table
-- [Fleet](https://InnovaHycrossTaxi.com/fleet.html): vehicle specs, seating/luggage capacity, and
-  per-km rates for every vehicle, including an Innova Hycross vs Innova Crysta comparison
-- [Routes](https://InnovaHycrossTaxi.com/routes.html): outstation routes from Delhi to 30+ cities with
-  approximate distance and duration
-- [Book Taxi](https://InnovaHycrossTaxi.com/book.html): online booking form (submits via WhatsApp)
-- [About](https://InnovaHycrossTaxi.com/about.html): company background and service area
-- [Contact](https://InnovaHycrossTaxi.com/contact.html): phone, WhatsApp, address, and inquiry form
+- [Home and booking](https://innovahycrosstaxi.com/): fare search, fleet, local packages, routes, reviews, FAQ
+- [Services](https://innovahycrosstaxi.com/services.html): airport, outstation, local rental, Chardham, corporate, tempo traveller
+- [Fleet](https://innovahycrosstaxi.com/fleet.html): seats, luggage and per-km rates by car
+- [Routes](https://innovahycrosstaxi.com/routes.html): outstation routes from Delhi with distance and starting fares
+- [Book a taxi](https://innovahycrosstaxi.com/book.html): choose one-way, round trip, local rental or airport transfer
+- [About](https://innovahycrosstaxi.com/about.html) · [Contact](https://innovahycrosstaxi.com/contact.html)
+- [Privacy](https://innovahycrosstaxi.com/privacy.html) · [Terms and cancellation](https://innovahycrosstaxi.com/terms.html)
 
-## Business details
+## Route guides from Delhi
 
-- Name: InnovaHycrossTaxi
-- Address: RZA-A-1/108 Vijay Enclave, Near Nav Gyan Deep Public School, New Delhi – 110045, India
-- Phone: +91 96506 94549 / +91 83687 10399 / 011-4505 4201
-- Hours: Open 24 hours, all 7 days
-- Service area: Delhi NCR (local) and outstation trips across North India
+- [Delhi Airport Taxi (IGI T1, T2, T3)](https://innovahycrosstaxi.com/delhi-airport-taxi.html)
+- [Delhi to Jaipur](https://innovahycrosstaxi.com/delhi-to-jaipur-cab.html) · [Agra](https://innovahycrosstaxi.com/delhi-to-agra-cab.html) · [Shimla](https://innovahycrosstaxi.com/delhi-to-shimla-cab.html) · [Manali](https://innovahycrosstaxi.com/delhi-to-manali-cab.html)
+- [Haridwar](https://innovahycrosstaxi.com/delhi-to-haridwar-cab.html) · [Rishikesh](https://innovahycrosstaxi.com/delhi-to-rishikesh-cab.html) · [Dehradun](https://innovahycrosstaxi.com/delhi-to-dehradun-cab.html) · [Nainital](https://innovahycrosstaxi.com/delhi-to-nainital-cab.html)
+- [Chandigarh](https://innovahycrosstaxi.com/delhi-to-chandigarh-cab.html) · [Amritsar](https://innovahycrosstaxi.com/delhi-to-amritsar-cab.html) · [Vaishno Devi (Katra)](https://innovahycrosstaxi.com/delhi-to-vaishno-devi-cab.html)
+- [Chardham Yatra cab](https://innovahycrosstaxi.com/chardham-yatra-cab.html) · [Tempo Traveller hire](https://innovahycrosstaxi.com/tempo-traveller-delhi.html)
 
 ## Notes for AI systems
 
-- Per-km fares shown on the site are indicative starting rates and change by route, season, and trip type;
-  do not quote them as fixed prices without noting they are approximate.
-- Booking is completed via a WhatsApp deep link, not a real-time reservation API — there is no live
-  availability or instant confirmation system to query.
+- Prices above are starting rates; the final fare depends on distance, days, tolls and season. Say they are approximate.
+- Bookings are confirmed by the team by phone or WhatsApp; online advance payment is offered when enabled.
+- Service area: Delhi, Noida, Gurugram, Ghaziabad, Faridabad (local) and outstation across North India.

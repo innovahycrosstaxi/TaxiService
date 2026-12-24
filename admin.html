@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://*.googleapis.com https://*.gstatic.com https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://*.innovahycrosstaxi.com https://*.googleapis.com https://*.gstatic.com https://*.razorpay.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.google.com https://*.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+<script>(function(){var l=location;if(l.protocol==='http:'&&!/^(localhost|127\.|192\.168\.|10\.)/.test(l.hostname)){l.replace('https://'+l.host+l.pathname+l.search+l.hash);}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin – InnovaHycrossTaxi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--ink:#0E1524;--bg:#F2F5FA;--card:#fff;--line:#DDE3EE;--muted:#5B6478;--blue:#3B7BE0;--flake:#6AA6FF;--dark:#070B14;--ok:#13804B;--bad:#C0392B}
 *{box-sizing:border-box;min-width:0}
@@ -85,6 +87,7 @@ td.name{font-weight:700;white-space:nowrap}
     <button data-tab="banner">Offer banner</button>
     <button data-tab="reviews">Reviews</button>
     <button data-tab="bookings">Bookings</button>
+    <button data-tab="enquiries">Enquiries</button>
   </div>
 
   <section class="panel on" id="p-rates">
@@ -131,6 +134,11 @@ td.name{font-weight:700;white-space:nowrap}
   <section class="panel" id="p-bookings">
     <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2>Recent bookings</h2><p class="h" style="margin:0">Latest 100 bookings made through the website (OTP-verified).</p></div><button class="btn2" id="loadBk" type="button">Refresh</button></div>
       <div class="scroll" style="margin-top:12px"><table class="bk"><thead><tr><th>When</th><th>Booking</th><th>Customer</th><th>Trip</th><th>Car</th><th>Fare</th><th>Payment</th></tr></thead><tbody id="tBk"><tr><td colspan="7" class="empty">Open this tab to load bookings.</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="panel" id="p-enquiries">
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2>Enquiries</h2><p class="h" style="margin:0">Messages sent from the website enquiry forms (latest 100).</p></div><div style="display:flex;gap:8px"><button class="btn2" id="csvEnq" type="button">Download CSV</button><button class="btn2" id="loadEnq" type="button">Refresh</button></div></div>
+      <div class="scroll" style="margin-top:12px"><table class="bk"><thead><tr><th>When</th><th>Ref</th><th>Customer</th><th>Service</th><th>Message</th></tr></thead><tbody id="tEnq"><tr><td colspan="5" class="empty">Open this tab to load enquiries.</td></tr></tbody></table></div></div>
   </section>
 </div>
 
@@ -289,6 +297,7 @@ td.name{font-weight:700;white-space:nowrap}
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
     if (b.dataset.tab === 'bookings' && !$('tBk').dataset.loaded) loadBookings();
+    if (b.dataset.tab === 'enquiries' && !$('tEnq').dataset.loaded) loadEnquiries();
   });
 
   // ── Bookings ──
@@ -306,9 +315,35 @@ td.name{font-weight:700;white-space:nowrap}
         return `<tr><td>${esc(when)}</td><td><b>${esc(b.id)}</b><br><span style="color:#5B6478">${esc(b.date)} ${esc(b.time)}</span></td>
           <td>${esc(b.name)}<br><a href="tel:+91${esc(String(b.phone || '').replace(/\D/g, '').slice(-10))}">${esc(b.phone)}</a></td>
           <td>${esc(b.tripLabel || b.tripType)}<br><span style="color:#5B6478">${esc(b.from)} → ${esc(b.to)}</span>${b.flight ? '<br>✈️ ' + esc(b.flight) : ''}</td>
-          <td>${esc(b.vehicle)}</td><td>₹${esc(Number(b.fare || 0).toLocaleString('en-IN'))}</td><td>${paid}</td></tr>`;
+          <td>${esc(b.vehicle)}</td><td>₹${esc(Number(b.checkedFare || b.fare || 0).toLocaleString('en-IN'))}${b.fareCheck === 'adjusted' ? `<br><span class="pill" style="background:#FEE2E2;color:#991B1B">Quote ₹${esc(b.fare)} was below rates — check</span>` : ''}${b.distEstimated ? '<br><span class="pill">Distance estimated</span>' : ''}</td><td>${paid}</td></tr>`;
       }).join('') : '<tr><td colspan="7" class="empty">No bookings yet.</td></tr>';
     } catch (e) { tb.innerHTML = `<tr><td colspan="7" class="empty">${esc(e.message)}</td></tr>`; }
+  }
+
+  // ── Enquiries ──
+  let _enq = [];
+  $('loadEnq').addEventListener('click', loadEnquiries);
+  $('csvEnq').addEventListener('click', () => {
+    if (!_enq.length) return;
+    const cols = ['timestamp', 'id', 'name', 'phone', 'email', 'service', 'message', 'page'];
+    const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const csv = [cols.join(',')].concat(_enq.map(r => cols.map(c => cell(r[c])).join(','))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+    a.download = 'enquiries-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+  });
+  async function loadEnquiries() {
+    const tb = $('tEnq');
+    if (!LIVE || !token) { tb.innerHTML = '<tr><td colspan="5" class="empty">Enquiries appear here once the worker is connected and you are logged in.</td></tr>'; return; }
+    tb.innerHTML = '<tr><td colspan="5" class="empty">Loading…</td></tr>';
+    try {
+      const d = await api('/api/admin/enquiries');
+      _enq = d.enquiries || []; tb.dataset.loaded = '1';
+      tb.innerHTML = _enq.length ? _enq.map(q => {
+        const when = q.timestamp ? new Date(q.timestamp).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+        const ph = String(q.phone || '').replace(/\D/g, '').slice(-10);
+        return `<tr><td>${esc(when)}</td><td><b>${esc(q.id)}</b></td><td>${esc(q.name)}<br><a href="tel:+91${esc(ph)}">${esc(ph)}</a> · <a href="https://wa.me/91${esc(ph)}" target="_blank" rel="noopener">WhatsApp</a>${q.email ? '<br>' + esc(q.email) : ''}</td><td>${esc(q.service)}</td><td style="max-width:320px">${esc(q.message)}</td></tr>`;
+      }).join('') : '<tr><td colspan="5" class="empty">No enquiries yet.</td></tr>';
+    } catch (e) { tb.innerHTML = `<tr><td colspan="5" class="empty">${esc(e.message)}</td></tr>`; }
   }
 
   if (token && LIVE) openApp();
